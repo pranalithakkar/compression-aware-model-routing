@@ -146,4 +146,3 @@ It reads `cache/raw/`, re-scores from the stored text and must print `validation
 | `scripts/report_pilot.py` | per-variant summary and energy-audit statistics |
 | `slurm/run_variant.sbatch` | NYU HPC job (Singularity + overlay) |
 | `tests/test_measurement.py` | tests for the above |
-| `report/systems_section.tex`, `report/slides_systems.md` | historical collaborative report and slide notes |
