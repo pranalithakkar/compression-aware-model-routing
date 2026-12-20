@@ -1,0 +1,23 @@
+{
+ "mode": "colocated",
+ "variant": null,
+ "urls": {
+  "fp16": "http://127.0.0.1:8440",
+  "int4": "http://127.0.0.1:8441",
+  "small": "http://127.0.0.1:8442"
+ },
+ "gpus": [
+  0
+ ],
+ "gpu_info": [
+  {
+   "gpu_name": "NVIDIA A100-SXM4-40GB",
+   "gpu_uuid": "GPU-ce637186-7451-c132-a0cc-f1e2ef4af4c5",
+   "driver_version": "610.43.02",
+   "gpu_mem_total_mib": 40960.0
+  }
+ ],
+ "idle_power_w": 53.21858178987629,
+ "plans": "plans/routing_plans_v2.json",
+ "n_prompts": 384
+}

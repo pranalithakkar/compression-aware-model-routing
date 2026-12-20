@@ -1,0 +1,21 @@
+{
+ "mode": "solo",
+ "variant": "small",
+ "urls": {
+  "small": "http://127.0.0.1:8635"
+ },
+ "gpus": [
+  0
+ ],
+ "gpu_info": [
+  {
+   "gpu_name": "NVIDIA A100-SXM4-40GB",
+   "gpu_uuid": "GPU-497b54cd-4514-8c21-7f51-73eba525151a",
+   "driver_version": "610.43.02",
+   "gpu_mem_total_mib": 40960.0
+  }
+ ],
+ "idle_power_w": 57.418775983318724,
+ "plans": "plans/routing_plans.json",
+ "n_prompts": 384
+}

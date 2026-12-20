@@ -1,0 +1,21 @@
+{
+ "mode": "solo",
+ "variant": "fp16",
+ "urls": {
+  "fp16": "http://127.0.0.1:8254"
+ },
+ "gpus": [
+  0
+ ],
+ "gpu_info": [
+  {
+   "gpu_name": "NVIDIA A100-SXM4-40GB",
+   "gpu_uuid": "GPU-cf20d5f8-b45f-6af7-d143-a6d7c6202e6a",
+   "driver_version": "610.43.02",
+   "gpu_mem_total_mib": 40960.0
+  }
+ ],
+ "idle_power_w": 52.229098673159136,
+ "plans": "plans/routing_plans.json",
+ "n_prompts": 384
+}
