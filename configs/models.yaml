@@ -1,0 +1,35 @@
+# Model pool and serving protocol.
+# Revisions are pinned commit SHAs on the Hugging Face Hub.
+
+variants:
+  fp16:
+    checkpoint: Qwen/Qwen2.5-7B-Instruct
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    dtype: float16            # checkpoint ships bf16; served in fp16 to match AWQ activations
+    quantization: null
+    weights_gib: 14.19        # safetensors on the Hub
+  int4:
+    checkpoint: Qwen/Qwen2.5-7B-Instruct-AWQ
+    revision: b25037543e9394b818fdfca67ab2a00ecc7dd641
+    dtype: float16
+    quantization: awq_marlin  # AWQ w4 g128 zero-point, Marlin kernel (Ampere+)
+    weights_gib: 5.19
+  small:
+    checkpoint: Qwen/Qwen2.5-1.5B-Instruct
+    revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+    dtype: float16
+    quantization: null
+    weights_gib: 2.88
+
+serving:
+  max_model_len: 4096          # longest prompt + 1024 new tokens fits easily
+  gpu_memory_utilization: 0.90
+  seed: 0
+  generation_config: vllm      # ignore the checkpoint's sampling defaults (rep. penalty 1.05)
+
+decoding:                      # sent with every request by carouter/serving.py
+  temperature: 0.0
+  top_p: 1.0
+  repetition_penalty: 1.0
+  chat_template: qwen default (user turn only; template inserts Qwen's default system prompt)
+  max_tokens: per row, data/subsets.jsonl max_new_tokens (gsm8k 1024, mmlu 32, nq 64)

@@ -1,0 +1,4 @@
+# Serving & measurement (GPU node). Exact versions are recorded per run in cache/<variant>.meta.json.
+-r requirements.txt
+vllm
+nvidia-ml-py

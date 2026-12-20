@@ -1,0 +1,9 @@
+# Offline router / evaluation (CPU is fine)
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+matplotlib>=3.8
+pyyaml>=6.0
+datasets>=2.19
+tqdm>=4.66
+pytest>=8.0

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Compression-aware routing · live demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#14213D;--blue:#2F5D8C;--accent:#C8611E;--soft:#5F6B7A;--line:#DCE1E8;--bg:#F4F6F9;--pick:#FBEBDD;--ok:#2E7D32;--bad:#C62828}
+body{margin:0;font-family:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px}
+header{background:var(--ink);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:20px}
+header h1{margin:0;font-size:21px;font-weight:600;flex:1}
+.pill{font-size:13px;padding:5px 10px;border-radius:12px;background:#24365C;color:#C9D3DF}
+.pill b{color:#fff}
+.wrap{max-width:1360px;margin:0 auto;padding:18px 24px 32px}
+.input{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:12px 16px}
+textarea{width:100%;height:64px;font:inherit;font-size:18px;padding:10px 12px;border:1px solid #C9D0DA;border-radius:6px;resize:vertical}
+.ctrl{display:flex;flex-direction:column;gap:8px;width:250px}
+select,button{font:inherit;font-size:15px;padding:9px 12px;border-radius:6px;border:1px solid #C9D0DA;background:#fff;cursor:pointer}
+button:hover{border-color:var(--blue)}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600;font-size:16px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.chips{grid-column:1/3;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips .lab{font-size:13px;letter-spacing:1px;color:var(--soft);text-transform:uppercase;margin-right:4px}
+.chips .sep{width:1px;height:26px;background:var(--line);margin:0 8px}
+.chip{font-size:14px;padding:6px 12px;border-radius:16px}
+.empty{text-align:center;color:var(--soft);padding:80px 0;font-size:20px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.full{grid-column:1/3}
+.sh{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--blue);font-weight:700}
+.num{width:26px;height:26px;border-radius:13px;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:0}
+.tag{font-size:12px;padding:3px 8px;border-radius:10px;background:var(--bg);color:var(--soft);letter-spacing:.5px;margin-left:auto;text-transform:none;font-weight:600}
+.prompt{font-size:21px;line-height:1.45;white-space:pre-wrap;margin:0}
+.bars .b{display:grid;grid-template-columns:130px 1fr 54px 74px;align-items:center;gap:12px;padding:9px 8px;border-radius:6px}
+.bars .b.pick{background:var(--pick)}
+.bars .nm{font-weight:600}
+.track{position:relative;height:24px;background:#EEF1F5;border-radius:4px}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:4px;transition:width .5s}
+.fill.below{background:#9DB3CC}
+.tau{position:absolute;top:-7px;bottom:-7px;width:3px;background:var(--accent)}
+.pv{font-weight:700;text-align:right;font-size:19px}
+.cost{color:var(--soft);text-align:right;font-size:15px}
+.knob{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14px;color:var(--soft)}
+.knob input{flex:1;accent-color:var(--accent)}
+.knob button{font-size:13px;padding:5px 9px}
+.small{font-size:14px;color:var(--soft)}
+.choice{font-size:30px;font-weight:700;margin:2px 0 4px}
+.choice small{font-size:16px;color:var(--soft);font-weight:500}
+.why{font-size:18px;line-height:1.5;margin:12px 0 0;padding:12px 14px;background:var(--bg);border-left:5px solid var(--accent);border-radius:4px}
+.stats{display:flex;gap:12px;margin-top:14px}
+.stat{flex:1;background:var(--bg);border-radius:6px;padding:10px 12px}
+.stat .v{font-size:22px;font-weight:700}
+.stat .k{font-size:13px;color:var(--soft)}
+.resp{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.5;background:#FAFBFC;border:1px solid var(--line);border-radius:6px;padding:12px 14px;max-height:250px;overflow:auto;margin:0}
+.verdict{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.badge{font-size:15px;font-weight:700;padding:6px 12px;border-radius:6px}
+.badge.ok{background:#E6F4EA;color:var(--ok)}.badge.bad{background:#FDECEA;color:var(--bad)}.badge.n{background:var(--bg);color:var(--ink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;color:var(--soft);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+tr.pick td{background:var(--pick);font-weight:600}
+.r{text-align:right}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.note{font-size:15px;color:var(--soft);line-height:1.5}
+.err{color:var(--bad)}
+#tally{display:none}
+.wrap{padding:12px 20px 20px}.input{padding:12px 16px;gap:8px 12px}.ctrl{width:280px}
+.steps{gap:12px;margin-top:12px}.card{padding:12px 16px}.prompt{font-size:18px;line-height:1.4}.sh{margin-bottom:8px}.why{font-size:16px;padding:10px 12px;margin-top:8px}.stats{margin-top:10px}td,th{padding:7px 8px}
+summary{cursor:pointer;color:var(--blue);font-size:14px;font-weight:600}details{margin-bottom:10px}details .resp{margin-top:8px}.knob{flex-wrap:wrap}.knob input{min-width:90px}
+</style></head><body>
+<header><h1>Compression-Aware Model Routing</h1>
+<span class="pill" id="mode">loading…</span><span class="pill" id="tally">Session: 0 prompts</span></header>
+<div class="wrap">
+<div class="input">
+ <textarea id="txt" placeholder="Type a prompt, e.g.  A shirt costs $20 and is 25% off. How much do I pay?"></textarea>
+ <div class="ctrl">
+  <select id="task"><option value="math">GSM8K — Math</option><option value="mcq">MMLU — Multiple choice (A–D)</option><option value="fact">NQ — Factual question</option><option value="raw">Other — Raw text</option></select>
+  <button class="primary" id="go">Route this prompt →</button>
+ </div>
+ <div class="chips" id="chips"><span class="lab">Demo examples</span></div>
+</div>
+<div id="out"><div class="empty">Pick a demo example above, or type a prompt and press <b>Route</b>.</div></div>
+</div>
+<script>
+var CFG=null,D=null,TAU=0.85,TALLY={n:0,used:0,fp16:0,seen:{}};
+var LABELS=["GSM8K — Easy math","GSM8K — Harder math","MMLU — Knowledge","GSM8K — Routing miss"],DSN={gsm8k:"GSM8K · math",mmlu:"MMLU · multiple choice",nq:"Natural Questions · fact",typed:"typed prompt"};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pct(p){return Math.round(p*100)+"%"}
+fetch("/config").then(function(r){return r.json()}).then(function(c){
+ CFG=c;TAU=c.tau.within1;
+ $("mode").innerHTML=c.live?"Router: <b>"+esc(c.embedder)+"</b>, live on this machine":"Router: <b>saved predictions</b> (embedding model not loaded)";
+ if(!c.live){$("go").disabled=true;$("txt").disabled=true;$("txt").placeholder="Typed prompts need the embedding model (run once with internet to download it)."}
+ var h='<span class="lab">Demo examples</span>';
+ c.examples.forEach(function(e,i){h+='<button class="chip" data-id="'+e.id+'">'+(i+1)+'. '+LABELS[i]+'</button>'});
+ $("chips").innerHTML=h;
+ document.querySelectorAll(".chip[data-id]").forEach(function(b){b.onclick=function(){call({id:b.dataset.id})}});
+ document.querySelectorAll(".rnd").forEach(function(b){b.onclick=function(){call({random:true,dataset:b.dataset.ds})}});
+});
+$("go").onclick=function(){var t=$("txt").value.trim();if(t)call({text:t,task:$("task").value})};
+$("txt").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("go").click()}});
+function call(body){
+ $("out").innerHTML='<div class="empty">Routing…</div>';
+ fetch("/route",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+ .then(function(r){return r.json()}).then(function(d){D=d;D.runs={};render(true)});
+}
+function choose(P){for(var j=0;j<P.length;j++){if(P[j]>=TAU)return j}return P.length-1}
+function whyText(d,c){
+ var t=pct(TAU);
+ if(Math.max.apply(null,d.P)<TAU) return "No model meets the "+t+" threshold. Falling back to "+d.names[c]+".";
+ return (c>0?"Cheaper models fall below the threshold. ":"")+d.names[c]+" is the cheapest model meeting the "+t+" threshold.";
+}
+function render(first){
+ var d=D;if(!d)return;
+ if(d.error){$("out").innerHTML='<div class="card" style="margin-top:16px"><p class="err">'+esc(d.error)+'</p></div>';return}
+ var c=choose(d.P),top=d.P.length-1,st=d.stored,cs=st?st[d.order[c]]:null,L=d.runs?d.runs[d.order[c]]:null;
+ if(first){var key=d.id||d.question;if(!TALLY.seen[key]){TALLY.seen[key]=1;TALLY.n++;TALLY.used+=cs?cs.energy:d.costs[c];TALLY.fp16+=st&&st.fp16?st.fp16.energy:d.costs[top]}
+  $("tally").innerHTML="Session: <b>"+TALLY.n+"</b> prompt"+(TALLY.n>1?"s":"")+" · <b>"+Math.round((1-TALLY.used/TALLY.fp16)*100)+"%</b> less energy than always-FP16"}
+ var h='<div class="steps">';
+ // 1 prompt
+ h+='<div class="card full"><p class="sh"><span class="num">1</span>The prompt<span class="tag">'+esc(DSN[d.dataset]||d.dataset)+(d.cache_match?' · Matched held-out cache':(d.id?' · Held-out test prompt':''))+'</span></p><p class="prompt">'+esc(d.question)+'</p></div>';
+ // 2 estimates
+ h+='<div class="card"><p class="sh"><span class="num">2</span>Router’s estimate<span class="tag">'+(d.ms!=null?'computed in '+d.ms.toFixed(0)+' ms on CPU':'saved prediction')+'</span></p>';
+ h+='<p class="small" style="margin:0 0 8px">Predicted probability of correctness. Orange line = selection threshold.</p><div class="bars">';
+ for(var j=0;j<d.P.length;j++){h+='<div class="b'+(j==c?' pick':'')+'"><span class="nm">'+d.names[j]+'</span><div class="track"><div class="fill'+(d.P[j]<TAU?' below':'')+'" style="width:'+(d.P[j]*100)+'%"></div><div class="tau" style="left:'+(TAU*100)+'%"></div></div><span class="pv">'+pct(d.P[j])+'</span><span class="cost">~'+d.costs[j]+' J</span></div>'}
+ h+='</div><div class="knob">Threshold <b id="tv" style="color:var(--ink);width:44px">'+pct(TAU)+'</b><input type="range" id="tau" min="0.5" max="0.99" step="0.005" value="'+TAU+'"><button id="p1">Within 1 pt ('+pct(CFG.tau.within1)+')</button><button id="p2">Match FP16 ('+pct(CFG.tau.strict)+')</button></div>';
+ h+='<p class="small" style="margin:6px 0 0">Energy values are workload averages. Thresholds were selected on validation data.</p></div>';
+ // 3 decision
+ var save=Math.round((1-d.costs[c]/d.costs[top])*100);
+ h+='<div class="card"><p class="sh"><span class="num">3</span>Routing decision</p><p class="small" style="margin:0">Chosen model</p><p class="choice">'+d.names[c]+'</p>';
+ h+='<p class="why">'+esc(whyText(d,c))+'</p>';
+ h+='<div class="stats"><div class="stat"><div class="v">~'+d.costs[c]+' J</div><div class="k">Average energy per query</div></div><div class="stat"><div class="v">'+(save>0?save+'% less':'same')+'</div><div class="k">vs always '+d.names[top]+' (~'+d.costs[top]+' J)</div></div></div></div>';
+ // 4 result
+ var answered=cs||(L&&L.text!=null);
+ h+='<div class="card full"><p class="sh"><span class="num">4</span>'+(answered?'Result: '+d.names[c]+'’s answer':'Result')+(cs?'<span class="tag">stored output from our measured run on an A100</span>':'')+'</p>';
+ if(cs){
+  if(d.cache_match) h+='<p class="small">Matched a held-out question. Routing uses the original benchmark prompt live; answers and measurements are cached.</p>';
+  h+='<div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px"><div><details><summary>View full model response</summary><pre class="resp">'+esc(cs.text)+'</pre></details>';
+  h+='<div class="verdict"><span class="badge '+(cs.correct?'ok':'bad')+'">'+(cs.correct?'✓ Correct':'✗ Wrong')+'</span><span class="badge n">Answer: '+esc(cs.answer==null?'(no final answer)':cs.answer)+'</span><span class="badge n">Reference: '+esc(Array.isArray(d.reference)?d.reference.join(' / '):d.reference)+'</span><span class="badge n">'+cs.energy+' J · '+cs.seconds+' s</span></div></div>';
+  h+='<div><p class="small" style="margin:0 0 6px">Measured model comparison</p><table><tr><th>Model</th><th>Answer</th><th>Result</th><th class="r">Energy</th></tr>';
+  d.order.forEach(function(v,k){var s=st[v];if(!s)return;h+='<tr'+(k==c?' class="pick"':'')+'><td>'+d.names[k]+(k==c?' ← chosen':'')+'</td><td>'+esc(s.answer==null?'—':s.answer)+'</td><td class="'+(s.correct?'ok':'bad')+'">'+(s.correct?'✓':'✗')+'</td><td class="r">'+s.energy+' J</td></tr>'});
+  h+='</table>';
+  var best=null;d.order.forEach(function(v,k){if(best===null&&st[v]&&st[v].correct)best=k});
+  var msg=best===null?'No model answers this one correctly.':(best===c?'The router picked the cheapest model that gets it right.':(best<c?'A cheaper model ('+d.names[best]+') would also have been right: the router was cautious.':'The chosen model is wrong; '+d.names[best]+' would have been right: a routing miss.'));
+  h+='<p class="note" style="margin-top:10px"><b>'+msg+'</b></p></div></div>';
+ }else if(d.id){
+  h+='<p class="note">Start the app with <code>--cache DIR</code> to show each model’s stored answer.</p>';
+ }else if(L&&L.text!=null){
+  h+='<pre class="resp">'+esc(L.text)+'</pre><div class="verdict"><span class="badge n">Answer: '+esc(L.answer==null?'(not extracted)':L.answer)+'</span><span class="badge n">'+L.seconds+' s · '+(L.tokens||'?')+' tokens</span><span class="badge n">run live on '+d.names[c]+'</span></div>';
+ }else if(L&&L.error){
+  h+='<p class="err">Could not run the model: '+esc(L.error)+'</p>';
+ }else if(CFG.servers.indexOf(d.order[c])>=0){
+  h+='<p class="note">Running the prompt on '+d.names[c]+'…</p>';
+ }else{
+  h+='<p class="note"><b>Live routing completed.</b> Answer generation requires a connected LLM server. Matching held-out questions and demo examples show stored A100 responses.</p>';
+ }
+ h+='</div></div>';
+ $("out").innerHTML=h;
+ $("tau").oninput=function(){TAU=parseFloat(this.value);render(false)};
+ $("p1").onclick=function(){TAU=CFG.tau.within1;render(false)};
+ $("p2").onclick=function(){TAU=CFG.tau.strict;render(false)};
+ if(!d.id&&!L&&CFG.servers.indexOf(d.order[c])>=0){
+  var v=d.order[c];d.runs[v]={pending:true};
+  fetch("/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({variant:v,prompt:d.full_prompt,dataset:d.dataset})})
+  .then(function(r){return r.json()}).then(function(x){d.runs[v]=x;if(D===d)render(false)});
+ }
+}
+</script></body></html>
