@@ -1,0 +1,181 @@
+{
+  "variant": "small",
+  "checkpoint": "Qwen/Qwen2.5-1.5B-Instruct",
+  "weights_gib_checkpoint": 2.88,
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "gpu_total_gib": 40.0,
+  "baseline_used_gib": 0.48370361328125,
+  "max_model_len": 4096,
+  "probes": [
+    "gsm8k-train-399",
+    "mmlu-1262",
+    "nq-84"
+  ],
+  "search_tol": 0.0125,
+  "as_deployed": {
+    "util": 0.9,
+    "budget_gib": 36.0,
+    "ok": true,
+    "log": "slurm/logs/memprof-small-default-78733.log",
+    "startup_s": 115.07953524589539,
+    "used_after_load_gib": 36.022705078125,
+    "probes": [
+      {
+        "id": "gsm8k-train-399",
+        "prompt_tokens": 224,
+        "output_tokens": 1024,
+        "finish_reason": "length"
+      },
+      {
+        "id": "mmlu-1262",
+        "prompt_tokens": 1054,
+        "output_tokens": 5,
+        "finish_reason": "stop"
+      },
+      {
+        "id": "nq-84",
+        "prompt_tokens": 70,
+        "output_tokens": 64,
+        "finish_reason": "length"
+      }
+    ],
+    "peak_used_gib": 36.081298828125,
+    "peak_used_incl_startup_gib": 36.081298828125,
+    "vllm_profile": {
+      "weights_gib": 2.97,
+      "activation_peak_gib": null,
+      "non_torch_gib": null,
+      "cuda_graph_gib": 0.43,
+      "kv_cache_gib": 31.86,
+      "kv_cache_tokens": 1173504,
+      "raw_lines": [
+        "(APIServer pid=7161) INFO 12-14 22:11:27 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen2.5-1.5B-Instruct', 'port': 8257, 'model': 'Qwen/Qwen2.5-1.5B-Instruct', 'dtype': 'float16', 'revision': '989aa7980e4cf806f80c7fef2b1adb7bc71aa306', 'max_model_len': 4096, 'served_model_name': ['small'], 'generation_config': 'vllm', 'gpu_memory_utilization': 0.9}",
+        "(EngineCore pid=7300) INFO 12-14 22:11:54 [weight_utils.py:1090] Filesystem type for checkpoints: NFS. Checkpoint size: 2.88 GiB. Available RAM: 78.06 GiB.",
+        "(EngineCore pid=7300) INFO 12-14 22:12:03 [model_runner.py:461] Model loading took 2.97 GiB memory and 14.120564 seconds",
+        "(EngineCore pid=7300) INFO 12-14 22:12:03 [utils.py:428] Using LBNHC KV cache layout.",
+        "(EngineCore pid=7300) INFO 12-14 22:12:25 [gpu_worker.py:866] Available KV cache memory: 31.86 GiB",
+        "(EngineCore pid=7300) INFO 12-14 22:12:32 [model_runner.py:1247] Graph capturing finished in 5 secs, took 0.43 GiB",
+        "(EngineCore pid=7300) INFO 12-14 22:12:32 [gpu_worker.py:1237] Free memory on device (38.99/39.52 GiB) on startup. Desired GPU memory utilization is (0.9, 35.56 GiB). Actual usage is 3.19 GiB for consumed memory (weights + non-torch), 0.52 GiB for peak activation, and 0.43 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=33591373824` (31.28 GiB) to fit into requested memory, or `--kv-cache-memory=37268238336` (34.71 GiB) to fully utilize gpu memory. Current kv cache memory in use is 31.86 GiB.",
+        "(EngineCore pid=7300) WARNING 12-14 22:12:36 [extensible_kv_cache.py:679] gpu_memory_utilization=0.9 caps this instance at 35.56 GiB, keeping 2.42 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.",
+        "(EngineCore pid=7300) INFO 12-14 22:12:36 [extensible_kv_cache.py:710] Memory after warmup: 35.26 GiB free, 0.05 GiB committed to the KV cache, 0.52 GiB kept for transient activations (0.52 GiB allocated at peak, 0.42 GiB of torch reservation growth); 18336 KV cache blocks (31.34 GiB) fit within the requested 35.56 GiB. Torch may reserve up to 6.79 GiB.",
+        "(EngineCore pid=7300) INFO 12-14 22:12:36 [kv_cache_utils.py:1218] GPU KV cache size: 1,173,504 tokens, Maximum concurrency for 4,096 tokens per request: 286.50x",
+        "(EngineCore pid=7300) INFO 12-14 22:12:36 [extensible_kv_cache.py:546] Extended KV cache to 18336 blocks (31.34 GiB).",
+        "(EngineCore pid=7300) INFO 12-14 22:12:36 [core.py:445] init engine (profile, create kv cache, warmup model) took 32.88 s (compilation: 19.28 s)"
+      ]
+    },
+    "used_before_gib": 0.48370361328125
+  },
+  "min_util": 0.1159,
+  "min_budget_gib": 4.636,
+  "min_footprint_peak_gib": 5.128173828125,
+  "min_footprint_run": {
+    "util": 0.1159,
+    "budget_gib": 4.636,
+    "ok": true,
+    "log": "slurm/logs/memprof-small-u0.1159-78733.log",
+    "startup_s": 60.00845384597778,
+    "used_after_load_gib": 5.069580078125,
+    "probes": [
+      {
+        "id": "gsm8k-train-399",
+        "prompt_tokens": 224,
+        "output_tokens": 1024,
+        "finish_reason": "length"
+      },
+      {
+        "id": "mmlu-1262",
+        "prompt_tokens": 1054,
+        "output_tokens": 5,
+        "finish_reason": "stop"
+      },
+      {
+        "id": "nq-84",
+        "prompt_tokens": 70,
+        "output_tokens": 64,
+        "finish_reason": "length"
+      }
+    ],
+    "peak_used_gib": 5.128173828125,
+    "peak_used_incl_startup_gib": 5.257080078125,
+    "vllm_profile": {
+      "weights_gib": 2.97,
+      "activation_peak_gib": null,
+      "non_torch_gib": null,
+      "cuda_graph_gib": 0.43,
+      "kv_cache_gib": 0.87,
+      "kv_cache_tokens": 14336,
+      "raw_lines": [
+        "(APIServer pid=8620) INFO 12-14 22:19:35 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen2.5-1.5B-Instruct', 'port': 8273, 'model': 'Qwen/Qwen2.5-1.5B-Instruct', 'dtype': 'float16', 'revision': '989aa7980e4cf806f80c7fef2b1adb7bc71aa306', 'max_model_len': 4096, 'served_model_name': ['small'], 'generation_config': 'vllm', 'gpu_memory_utilization': 0.1159}",
+        "(EngineCore pid=8682) INFO 12-14 22:19:55 [weight_utils.py:1090] Filesystem type for checkpoints: NFS. Checkpoint size: 2.88 GiB. Available RAM: 78.08 GiB.",
+        "(EngineCore pid=8682) INFO 12-14 22:19:57 [model_runner.py:461] Model loading took 2.97 GiB memory and 4.030942 seconds",
+        "(EngineCore pid=8682) INFO 12-14 22:19:57 [utils.py:428] Using LBNHC KV cache layout.",
+        "(EngineCore pid=8682) INFO 12-14 22:20:13 [gpu_worker.py:866] Available KV cache memory: 0.87 GiB",
+        "(EngineCore pid=8682) INFO 12-14 22:20:19 [model_runner.py:1247] Graph capturing finished in 5 secs, took 0.43 GiB",
+        "(EngineCore pid=8682) INFO 12-14 22:20:19 [gpu_worker.py:1237] Free memory on device (38.99/39.52 GiB) on startup. Desired GPU memory utilization is (0.1159, 4.58 GiB). Actual usage is 3.19 GiB for consumed memory (weights + non-torch), 0.52 GiB for peak activation, and 0.43 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=321775469` (0.3 GiB) to fit into requested memory, or `--kv-cache-memory=37268238336` (34.71 GiB) to fully utilize gpu memory. Current kv cache memory in use is 0.87 GiB.",
+        "(EngineCore pid=8682) INFO 12-14 22:20:20 [extensible_kv_cache.py:710] Memory after warmup: 35.26 GiB free, 0.05 GiB committed to the KV cache, 0.52 GiB kept for transient activations (0.52 GiB allocated at peak, 0.42 GiB of torch reservation growth); 224 KV cache blocks (0.38 GiB) fit within the requested 4.58 GiB. Torch may reserve up to 37.74 GiB.",
+        "(EngineCore pid=8682) INFO 12-14 22:20:20 [kv_cache_utils.py:1218] GPU KV cache size: 14,336 tokens, Maximum concurrency for 4,096 tokens per request: 3.50x",
+        "(EngineCore pid=8682) INFO 12-14 22:20:20 [extensible_kv_cache.py:546] Extended KV cache to 224 blocks (0.38 GiB).",
+        "(EngineCore pid=8682) INFO 12-14 22:20:20 [core.py:445] init engine (profile, create kv cache, warmup model) took 23.56 s (compilation: 15.33 s)"
+      ]
+    },
+    "used_before_gib": 0.48370361328125
+  },
+  "search_trials": [
+    {
+      "util": 0.492,
+      "ok": true
+    },
+    {
+      "util": 0.288,
+      "ok": true
+    },
+    {
+      "util": 0.186,
+      "ok": true
+    },
+    {
+      "util": 0.135,
+      "ok": true
+    },
+    {
+      "util": 0.1095,
+      "ok": false
+    },
+    {
+      "util": 0.1222,
+      "ok": true
+    },
+    {
+      "util": 0.1159,
+      "ok": true
+    }
+  ],
+  "kv_analytic": {
+    "num_layers": 28,
+    "num_kv_heads": 2,
+    "head_dim": 128,
+    "bytes_per_token": 28672,
+    "max_model_len_gib": 0.109375,
+    "gsm8k": {
+      "max": 1248,
+      "p99": 697,
+      "mean": 354.9992,
+      "kv_max_request_mib": 34.125,
+      "kv_64_concurrent_p99_gib": 1.191162109375
+    },
+    "mmlu": {
+      "max": 1059,
+      "p99": 505,
+      "mean": 167.5312,
+      "kv_max_request_mib": 28.95703125,
+      "kv_64_concurrent_p99_gib": 0.863037109375
+    },
+    "nq": {
+      "max": 134,
+      "p99": 108,
+      "mean": 76.4946,
+      "kv_max_request_mib": 3.6640625,
+      "kv_64_concurrent_p99_gib": 0.1845703125
+    }
+  }
+}

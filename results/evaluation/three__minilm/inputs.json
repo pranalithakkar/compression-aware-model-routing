@@ -1,0 +1,10 @@
+{
+  "data/subsets.jsonl": "18b8e2ba01e606efde57a8770679a1d5cfaeb1bb5b0610ae4dec77f10a2ee442",
+  "cache/small.jsonl": "3081d365620e125faee9de1e43475b847f99a549f16d4b49252abe8bcc529501",
+  "cache/int4.jsonl": "204b7d7428430a44e81141af4bfcf2c231fc58d799a96adaa6ac8cec241a2f55",
+  "cache/fp16.jsonl": "7ee35810e099e8c547661e61c50847ebfbca430f7c80db3f3986be2cffe4d858",
+  "results/router/three__minilm/predictions.csv": "8a044c439829e6df4086fee53c9608f7d6cb87ff82817e6587619ef729b3e24a",
+  "results/router/three__minilm/summary.json": "454e305453d9aaf86b937f59ed6aa77d53dd330f9c30ba6454dff9dda762371b",
+  "results/router/three__minilm/operating_points.csv": "4259b34eb4cee7dfe32ab81e796859d3bcb2e4a2efb9a0e3451465c3912e616b",
+  "configs/router.yaml": "7608bc017c1bfe554ca32beadef965696b4e751a000bcfeb087b47f0854b0dcc"
+}

@@ -1,0 +1,5 @@
+dataset,none_correct,one_correct,two_correct,all_correct
+gsm8k,46,54,276,1124
+mmlu,329,154,294,723
+nq,1191,104,131,74
+all,1566,312,701,1921

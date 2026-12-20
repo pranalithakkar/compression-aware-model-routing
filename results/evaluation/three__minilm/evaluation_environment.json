@@ -1,0 +1,16 @@
+{
+  "input_zip_sha256": {
+    "repository_zip": "89238706586fb0100891176dfab11fd2e9e096aa62bdaa2d52b569a2534eb2f1",
+    "cache_zip": "1ae68bbe5ba1af68bc9aafe7e8e8f6d12c7e6a15b9ffab7baaceaf160035ebaa"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0",
+    "scikit-learn": "1.6.1",
+    "pyyaml": "6.0.4"
+  },
+  "scoring_sha256": "00b1e2f6ba48dec0a7a15fd093dde4bc8047370890b9682482ad5be59cc2fc68",
+  "note": "Frozen real caches; no inference or router training performed."
+}

@@ -1,0 +1,10 @@
+dataset,variant,n,truncated,parse_status_counts
+gsm8k,small,1500,2,"{""parsed"": 1399, ""unparsed"": 101}"
+gsm8k,int4,1500,0,"{""parsed"": 1498, ""unparsed"": 2}"
+gsm8k,fp16,1500,1,"{""parsed"": 1497, ""unparsed"": 3}"
+mmlu,small,1500,38,"{""parsed"": 1460, ""unparsed"": 40}"
+mmlu,int4,1500,9,"{""parsed"": 1491, ""unparsed"": 9}"
+mmlu,fp16,1500,45,"{""parsed"": 1455, ""unparsed"": 45}"
+nq,small,1500,5,"{""parsed"": 1500}"
+nq,int4,1500,2,"{""parsed"": 1500}"
+nq,fp16,1500,2,"{""parsed"": 1500}"
