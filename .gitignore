@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+*.egg-info/
+checkpoints/
+cache/*
+!cache/.gitkeep
+!cache/logprobs_small.jsonl
+slurm/logs/
+.env
+.DS_Store
+cache.zip
