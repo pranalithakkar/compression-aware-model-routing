@@ -73,7 +73,6 @@ and [docs/RESEARCH_RESULTS.md](docs/RESEARCH_RESULTS.md).
 | `plans/` | Routed traffic plans |
 | `slurm/` | NYU HPC job scripts |
 | `docs/` | Methodology, interface contracts and runbooks |
-| `report/` | Historical collaborative report and figure source (not a new submission) |
 
 ## CPU environment
 

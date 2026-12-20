@@ -16,8 +16,8 @@ Original contributions:
 - **Archana Jayakumar** — router design, training and operating-point selection,
   research extensions, routed-load studies and original demo implementation.
 
-The original collaborative report remains under `report/final/` with its
-original authorship. The source project has no explicit reuse license in the
+The original collaborative report is retained separately from this repository
+with its original authorship. The source project has no explicit reuse license in the
 supplied archive. Obtain any necessary collaborator permission before
 redistributing this copy outside the approved course context.
 
