@@ -1,0 +1,45 @@
+{
+ "model": "bert-base-uncased",
+ "history": [
+  {
+   "epoch": 1,
+   "holdout_bce": 0.444415874700875,
+   "seconds": 66
+  },
+  {
+   "epoch": 2,
+   "holdout_bce": 0.44201373811811207,
+   "seconds": 64
+  },
+  {
+   "epoch": 3,
+   "holdout_bce": 0.4562375488890601,
+   "seconds": 64
+  },
+  {
+   "epoch": 4,
+   "holdout_bce": 0.47386752491196,
+   "seconds": 63
+  }
+ ],
+ "best_holdout_bce": 0.44201373811811207,
+ "args": {
+  "labels": "data/router_labels.csv",
+  "subsets": "data/subsets.jsonl",
+  "variants": [
+   "small",
+   "int4",
+   "fp16"
+  ],
+  "model": "bert-base-uncased",
+  "field": "prompt",
+  "max_len": 256,
+  "batch": 32,
+  "lr": 3e-05,
+  "epochs": 4,
+  "patience": 2,
+  "seed": 0,
+  "limit": null,
+  "out": "results/router/bert_router/probs.csv"
+ }
+}

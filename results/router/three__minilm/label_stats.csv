@@ -1,0 +1,4 @@
+dataset,small,int4,fp16,unsolved
+gsm8k,3887,900,213,145
+mmlu,2911,922,1167,1041
+nq,475,421,4104,3939

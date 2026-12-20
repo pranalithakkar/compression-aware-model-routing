@@ -1,0 +1,61 @@
+{
+ "embedder": "tfidf",
+ "order": [
+  "small",
+  "int4",
+  "fp16"
+ ],
+ "seed": 0,
+ "routers": {
+  "logreg": {
+   "params": {
+    "small": {
+     "C": 0.01
+    },
+    "int4": {
+     "C": 0.01
+    },
+    "fp16": {
+     "C": 0.01
+    }
+   },
+   "seconds": 2.9
+  },
+  "mlp": {
+   "params": {
+    "small": {
+     "alpha": 0.0001,
+     "hidden_layer_sizes": [
+      64
+     ]
+    },
+    "int4": {
+     "alpha": 0.001,
+     "hidden_layer_sizes": [
+      64
+     ]
+    },
+    "fp16": {
+     "alpha": 0.01,
+     "hidden_layer_sizes": [
+      256
+     ]
+    }
+   },
+   "seconds": 28.1
+  },
+  "knn": {
+   "k": 100,
+   "seconds": 2.2
+  },
+  "mf": {
+   "epochs": 27,
+   "holdout_bce": 0.4270673394203186,
+   "seconds": 12.0
+  },
+  "bert": {
+   "source": "results/router/bert_router/probs.csv"
+  }
+ },
+ "test_fp16_acc": 0.5946666666666667
+}

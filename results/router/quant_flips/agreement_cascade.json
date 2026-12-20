@@ -1,0 +1,30 @@
+{
+ "all": {
+  "fp16_acc": 0.6034666666666667,
+  "fp16_energy_j": 295.8765077999995,
+  "cascade_acc": 0.6061333333333333,
+  "cascade_energy_j": 299.5344902566309,
+  "escalation_rate": 0.4888
+ },
+ "gsm8k": {
+  "fp16_acc": 0.9464,
+  "fp16_energy_j": 820.7063309999954,
+  "cascade_acc": 0.952,
+  "cascade_energy_j": 800.7278530076911,
+  "escalation_rate": 0.238
+ },
+ "mmlu": {
+  "fp16_acc": 0.6986,
+  "fp16_energy_j": 26.755218400001723,
+  "cascade_acc": 0.699,
+  "cascade_energy_j": 31.021960136438533,
+  "escalation_rate": 0.3562
+ },
+ "nq": {
+  "fp16_acc": 0.1654,
+  "fp16_energy_j": 40.16797400000143,
+  "cascade_acc": 0.1674,
+  "cascade_energy_j": 66.853657625763,
+  "escalation_rate": 0.8722
+ }
+}
