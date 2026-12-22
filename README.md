@@ -3,11 +3,10 @@
 Select the lowest-energy sufficient Qwen2.5 model for each prompt, and study the
 accuracy, latency, memory and energy trade-offs of dynamic routing.
 
-**Provenance:** This is a standalone working copy of the original collaborative
-NYU Efficient AI Computing project. It contains the original team experiments and
-saved results, not a claim that one individual performed all of those experiments.
-See [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) for the original source and contributions.
-Any new investigations should be documented separately from the reused results.
+**Project origin:** This is my individual submission for NYU Deep Learning
+Project 3 (Fall 2026), approved by Professor Hegde. It reuses the code and
+saved results of a three-person Efficient AI Computing course project.
+See [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) for each member's contributions.
 
 ## Research question
 
